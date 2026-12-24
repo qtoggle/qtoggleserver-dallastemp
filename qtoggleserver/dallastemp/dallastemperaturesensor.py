@@ -11,6 +11,10 @@ class DallasTemperatureSensor(onewire.OneWirePeripheral):
     TEMP_PATTERN = r"t=(\d+)"
     ERROR_VALUE = "85000"  # indicates a communication error
 
+    PARAMS = {
+        "address": {"group": "Connection"},
+    }
+
     logger = logging.getLogger(__name__)
 
     def __init__(self, **kwargs) -> None:
