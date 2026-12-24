@@ -6,8 +6,14 @@ from qtoggleserver.lib import onewire
 
 
 class DallasTemperatureSensor(onewire.OneWirePeripheral):
-    TEMP_PATTERN = r"t=(\d+)"
+    DISPLAY_NAME = "Dallas DS18B20 Temperature Sensor"
+
+    TEMP_PATTERN = r"t=(-?\d+)"
     ERROR_VALUE = "85000"  # indicates a communication error
+
+    PARAMS = {
+        "address": {"group": "Connection"},
+    }
 
     logger = logging.getLogger(__name__)
 
